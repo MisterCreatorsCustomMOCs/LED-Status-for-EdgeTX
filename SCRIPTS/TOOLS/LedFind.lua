@@ -8,9 +8,43 @@
 --
 -- Touch:  tap "<" / ">"  previous / next LED, tap "Auto" to step automatically, "X" = quit
 -- Keys:   PREV / NEXT    previous / next LED, ENTER = auto, EXIT / RTN = quit
+-- Language: tap "DE" / "EN" (shared with the other MisterCreators programs)
+--
+-- Version 1.1
 
 local N = LED_STRIP_LENGTH or 0
 local AUTO_TICKS = 100 -- 1 s per LED in auto mode
+
+local LANG_FILE = "/SCRIPTS/mclang.txt"
+local lang = "en"
+local DE = {
+  ["This radio reports no RGB LEDs"] = "Diese Funke meldet keine RGB-LEDs",
+  ["%d LEDs"] = "%d LEDs",
+  ["Note where the white LED is lit"] = "Merk dir, wo die weiße LED leuchtet",
+}
+local function T(s) return lang == "de" and DE[s] or s end
+
+local function loadLang()
+  for _, p in ipairs({ LANG_FILE, "/SCRIPTS/TOOLS/BrickConnect/config.txt" }) do
+    local f = io.open(p, "r")
+    if f then
+      local l = string.match(io.read(f, 64) or "", "lang=(%a%a)")
+      io.close(f)
+      if l == "de" or l == "en" then lang = l; return end
+    end
+  end
+  if getGeneralSettings then
+    local ok, gs = pcall(getGeneralSettings)
+    if ok and gs and type(gs.language) == "string" and string.lower(string.sub(gs.language, 1, 2)) == "de" then
+      lang = "de"
+    end
+  end
+end
+
+local function saveLang()
+  local f = io.open(LANG_FILE, "w")
+  if f then io.write(f, "lang=" .. lang .. "\n"); io.close(f) end
+end
 
 local idx = 0
 local auto = false
@@ -55,6 +89,7 @@ local function buttons()
     auto = { x = math.floor((LCD_W - bw) / 2), y = y, w = bw, h = bh, text = "Auto" },
     next = { x = LCD_W - bw - 20, y = y, w = bw, h = bh, text = ">" },
     close = { x = LCD_W - 50, y = 0, w = 50, h = 44, text = "X" },
+    lang = { x = 190, y = 4, w = 56, h = 36, text = string.upper(lang) },
   }
 end
 
@@ -68,6 +103,7 @@ local function drawButton(b, active)
 end
 
 local function init()
+  loadLang()
   if N > 0 then show() end
   lastStep = getTime()
 end
@@ -82,6 +118,12 @@ local function run(event, touchState)
   if quit then
     if N > 0 then setAll(0, 0, 0) end
     return 1
+  end
+
+  if event == EVT_TOUCH_TAP and touchState and hit(b.lang, touchState.x, touchState.y) then
+    lang = (lang == "de") and "en" or "de"
+    saveLang()
+    b = buttons()
   end
 
   if N > 0 then
@@ -105,16 +147,17 @@ local function run(event, touchState)
   lcd.clear(COL_BG)
   lcd.drawText(10, 8, "LED Finder", MIDSIZE + COL_TEXT)
   drawButton(b.close, false)
+  drawButton(b.lang, false)
 
   if N == 0 then
-    lcd.drawText(10, 60, "This radio reports no RGB LEDs", COL_TEXT)
+    lcd.drawText(10, 60, T("This radio reports no RGB LEDs"), COL_TEXT)
     lcd.drawText(10, 90, "(LED_STRIP_LENGTH = 0)", COL_DIM)
     return 0
   end
 
-  lcd.drawText(LCD_W - 60, 14, string.format("%d LEDs", N), RIGHT + COL_DIM)
+  lcd.drawText(LCD_W - 60, 14, string.format(T("%d LEDs"), N), RIGHT + COL_DIM)
   lcd.drawText(math.floor(LCD_W / 2), 60, string.format("LED %d", idx), XXLSIZE + CENTER + COL_TEXT)
-  lcd.drawText(math.floor(LCD_W / 2), 150, "Note where the white LED is lit", CENTER + COL_DIM)
+  lcd.drawText(math.floor(LCD_W / 2), 150, T("Note where the white LED is lit"), CENTER + COL_DIM)
 
   drawButton(b.prev, false)
   drawButton(b.auto, auto)

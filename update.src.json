@@ -1,0 +1,16 @@
+{
+ "id": "rgbstatus",
+ "name": "RGB Status",
+ "version": "1.1",
+ "detect": "/SCRIPTS/RGBLED/status.lua",
+ "files": [
+  {
+   "src": "SCRIPTS/RGBLED/status.lua",
+   "dst": "/SCRIPTS/RGBLED/"
+  },
+  {
+   "src": "SCRIPTS/TOOLS/LedFind.lua",
+   "dst": "/SCRIPTS/TOOLS/"
+  }
+ ]
+}

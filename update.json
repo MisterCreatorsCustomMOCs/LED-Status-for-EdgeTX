@@ -1,0 +1,20 @@
+{
+ "id": "rgbstatus",
+ "name": "RGB Status",
+ "version": "1.1",
+ "detect": "/SCRIPTS/RGBLED/status.lua",
+ "files": [
+  {
+   "src": "SCRIPTS/RGBLED/status.lua",
+   "dst": "/SCRIPTS/RGBLED/status.lua",
+   "size": 5277,
+   "sha256": "fe157ae94b3d98fc5c27dda0f405fc843ed799518b6ee276e9f847299b9adb77"
+  },
+  {
+   "src": "SCRIPTS/TOOLS/LedFind.lua",
+   "dst": "/SCRIPTS/TOOLS/LedFind.lua",
+   "size": 5106,
+   "sha256": "49ddcf6d00086b35c772ce9504a120134a7a7edc22332d66ab5ff43e13393149"
+  }
+ ]
+}

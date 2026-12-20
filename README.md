@@ -1,6 +1,6 @@
 # RGBStatus – Status Lights for the RGB LEDs of EdgeTX Radios
 
-**Author:** MisterCreators Custom MOCs
+**Author:** MisterCreators Custom MOCs · LED Finder **1.1**
 
 Lets the **RGB LEDs of your radio** show its status: connected, weak signal, not connected, or a warning. It runs automatically in the background as soon as the radio is switched on.
 
@@ -112,6 +112,7 @@ The LED Finder shows how many LEDs your radio has and lights them **one by one**
    - **`<` / `>`** – previous / next LED
    - **`Auto`** – step automatically, one LED per second
    - **`X`** (top right) – close the tool (also RTN / EXIT)
+   - **`DE` / `EN`** – language, shared with all MisterCreators programs
 5. When it closes, all LEDs are switched off. Switch the Global Function on again.
 
 You only need the LED Finder once, to set up `order`.
